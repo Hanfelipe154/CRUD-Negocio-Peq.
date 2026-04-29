@@ -1,0 +1,39 @@
+DROP DATABASE IF EXISTS ventas;
+CREATE DATABASE IF NOT EXISTS ventas;
+USE ventas;
+CREATE TABLE productos(
+	id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+	codigo VARCHAR(255) NOT NULL,
+	descripcion VARCHAR(255) NOT NULL,
+	precioVenta DECIMAL(5, 2) NOT NULL,
+	precioCompra DECIMAL(5, 2) NOT NULL,
+	existencia DECIMAL(5, 2) NOT NULL,
+	PRIMARY KEY(id)
+) ENGINE = InnoDB DEFAULT CHARACTER SET = utf8;
+
+CREATE TABLE ventas(
+	id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+	fecha DATETIME NOT NULL,
+	total DECIMAL(7,2),
+	PRIMARY KEY(id)
+) ENGINE = InnoDB DEFAULT CHARACTER SET = utf8;
+
+CREATE TABLE productos_vendidos(
+	id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+	id_producto BIGINT UNSIGNED NOT NULL,
+	cantidad BIGINT UNSIGNED NOT NULL,
+	id_venta BIGINT UNSIGNED NOT NULL,
+	PRIMARY KEY(id),
+	FOREIGN KEY(id_producto) REFERENCES productos(id) ON DELETE CASCADE,
+	FOREIGN KEY(id_venta) REFERENCES ventas(id) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARACTER SET = utf8;
+
+INSERT INTO productos(id, codigo, descripcion, precioVenta, precioCompra, existencia) 
+VALUES
+(1, '1', 'Mora', 2200, 1850, 100),
+(2, '2', 'Lulo', , 2200, 1920),
+(3, '3', 'Maracuya', 2200, 980, 100),
+(4, '4', 'Guanabana', 4000, 3599, 100),
+(5, '5', 'Mango', 2200, 1100, 100);
+
+# Correcto
